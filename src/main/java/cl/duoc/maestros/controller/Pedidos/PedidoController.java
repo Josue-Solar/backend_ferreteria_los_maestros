@@ -35,7 +35,7 @@ public class PedidoController {
         this.service = service;
     }
 
-    @Operation(summary = "Listar todos")
+    @Operation(summary = "Listar todos los pedidos")
     @GetMapping
     public List<Pedido> listar() {
         return service.obtenerTodos();
@@ -47,7 +47,7 @@ public class PedidoController {
         return service.obtenerPorCliente(Long.valueOf(authentication.getName()));
     }
 
-    @Operation(summary = "Buscar por id")
+    @Operation(summary = "Buscar un pedido por id")
     @GetMapping("/{id}")
     public ResponseEntity<Pedido> buscarPorId(@PathVariable Long id) {
         return service.buscarPorId(id)
@@ -55,7 +55,7 @@ public class PedidoController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Crear")
+    @Operation(summary = "Crear un pedido")
     @PostMapping
     public ResponseEntity<Pedido> crear(@Valid @RequestBody Pedido body) {
         Pedido creado = service.guardar(body);
@@ -64,7 +64,7 @@ public class PedidoController {
         return ResponseEntity.created(location).body(creado);
     }
 
-    @Operation(summary = "Actualizar")
+    @Operation(summary = "Actualizar un pedido")
     @PutMapping("/{id}")
     public ResponseEntity<Pedido> actualizar(@PathVariable Long id, @Valid @RequestBody Pedido body) {
         return service.actualizar(id, body)
@@ -72,7 +72,7 @@ public class PedidoController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Eliminar")
+    @Operation(summary = "Eliminar un pedido")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         return service.eliminar(id)

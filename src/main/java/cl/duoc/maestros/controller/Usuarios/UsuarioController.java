@@ -37,13 +37,13 @@ public class UsuarioController {
         this.service = service;
     }
 
-    @Operation(summary = "Listar todos")
+    @Operation(summary = "Listar todos los usuarios")
     @GetMapping
     public List<UsuarioResponse> listar() {
         return service.obtenerTodos().stream().map(UsuarioResponse::de).toList();
     }
 
-    @Operation(summary = "Buscar por id")
+    @Operation(summary = "Buscar un usuario por id")
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioResponse> buscarPorId(@PathVariable Long id) {
         return service.buscarPorId(id)
@@ -52,7 +52,7 @@ public class UsuarioController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Crear")
+    @Operation(summary = "Crear un usuario")
     @PostMapping
     public ResponseEntity<UsuarioResponse> crear(@Valid @RequestBody UsuarioRequest body) {
         UsuarioResponse creado = UsuarioResponse.de(service.crear(body));
@@ -61,7 +61,7 @@ public class UsuarioController {
         return ResponseEntity.created(location).body(creado);
     }
 
-    @Operation(summary = "Actualizar")
+    @Operation(summary = "Actualizar un usuario")
     @PutMapping("/{id}")
     public ResponseEntity<UsuarioResponse> actualizar(@PathVariable Long id, @Valid @RequestBody UsuarioRequest body) {
         return service.actualizar(id, body)
@@ -70,7 +70,7 @@ public class UsuarioController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Eliminar")
+    @Operation(summary = "Eliminar un usuario")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         return service.eliminar(id)

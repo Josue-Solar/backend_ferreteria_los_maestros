@@ -9,13 +9,17 @@ import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import cl.duoc.maestros.dto.LoginRequest;
+import cl.duoc.maestros.dto.PerfilRequest;
+import cl.duoc.maestros.dto.PerfilResponse;
 import cl.duoc.maestros.dto.RegistroRequest;
 import cl.duoc.maestros.service.Auth.AuthService;
+import cl.duoc.maestros.service.Auth.PerfilService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
@@ -27,9 +31,11 @@ import jakarta.validation.Valid;
 public class AuthController {
 
     private final AuthService authService;
+    private final PerfilService perfilService;
 
-    public AuthController(AuthService authService) {
+    public AuthController(AuthService authService, PerfilService perfilService) {
         this.authService = authService;
+        this.perfilService = perfilService;
     }
 
     @Operation(summary = "Iniciar sesión y obtener token JWT")
@@ -61,5 +67,22 @@ public class AuthController {
                 .map(a -> a.getAuthority().replace("ROLE_", ""))
                 .orElse("");
         return Map.of("id", authentication.getName(), "rol", rol);
+    }
+
+    @Operation(summary = "Ver mi perfil (datos del usuario del token)")
+    @GetMapping("/perfil")
+    public ResponseEntity<PerfilResponse> perfil(Authentication authentication) {
+        return perfilService.obtener(Long.valueOf(authentication.getName()))
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @Operation(summary = "Actualizar mi perfil (nombre, apellido y teléfono)")
+    @PutMapping("/perfil")
+    public ResponseEntity<PerfilResponse> actualizarPerfil(Authentication authentication,
+                                                           @Valid @RequestBody PerfilRequest request) {
+        return perfilService.actualizar(Long.valueOf(authentication.getName()), request)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
 }

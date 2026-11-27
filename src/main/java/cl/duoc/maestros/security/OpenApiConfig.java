@@ -11,7 +11,10 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 // Agrega el boton "Authorize" en Swagger para pegar el token JWT
 @Configuration
 @OpenAPIDefinition(
-        info = @Info(title = "API Ferretería Los Maestros", version = "1.0"),
+        info = @Info(title = "API Ferretería Los Maestros", version = "1.0",
+                description = "Servicios REST de la ferretería (Spring Boot + MySQL). "
+                        + "Para probar los endpoints protegidos: POST /api/auth/login, copia el token "
+                        + "y pégalo en el botón Authorize."),
         security = @SecurityRequirement(name = "bearerAuth"))
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, scheme = "bearer", bearerFormat = "JWT")
 public class OpenApiConfig {

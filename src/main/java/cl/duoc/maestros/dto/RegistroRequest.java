@@ -7,7 +7,7 @@ import jakarta.validation.constraints.Size;
 
 // Registro publico de un cliente nuevo (crea el usuario y su ficha de cliente)
 public record RegistroRequest(
-        @NotBlank(message = "El nombre de usuario es obligatorio")
+        // opcional: los clientes inician sesión con su correo
         @Size(max = 30, message = "El nombre de usuario admite hasta 30 caracteres") String nombreUsuario,
         @Size(max = 11, message = "El RUT admite hasta 11 caracteres") String rut,
         @NotBlank(message = "El primer nombre es obligatorio")

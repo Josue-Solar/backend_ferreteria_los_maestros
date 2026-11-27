@@ -67,7 +67,8 @@ public class UsuarioService {
     }
 
     private void copiarDatos(Usuario usuario, UsuarioRequest datos) {
-        usuario.setNombreUsuario(datos.nombreUsuario());
+        // vacío = sin nombre de usuario (NULL): así no choca con el UNIQUE de la BD
+        usuario.setNombreUsuario(datos.nombreUsuario() == null || datos.nombreUsuario().isBlank() ? null : datos.nombreUsuario());
         usuario.setRut(datos.rut());
         usuario.setPrimerNombre(datos.primerNombre());
         usuario.setSegundoNombre(datos.segundoNombre());

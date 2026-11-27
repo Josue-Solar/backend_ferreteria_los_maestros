@@ -33,13 +33,13 @@ public class ClienteController {
         this.service = service;
     }
 
-    @Operation(summary = "Listar todos")
+    @Operation(summary = "Listar todos los clientes")
     @GetMapping
     public List<Cliente> listar() {
         return service.obtenerTodos();
     }
 
-    @Operation(summary = "Buscar por id")
+    @Operation(summary = "Buscar un cliente por id")
     @GetMapping("/{id}")
     public ResponseEntity<Cliente> buscarPorId(@PathVariable Long id) {
         return service.buscarPorId(id)
@@ -47,7 +47,7 @@ public class ClienteController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Crear")
+    @Operation(summary = "Crear un cliente")
     @PostMapping
     public ResponseEntity<Cliente> crear(@Valid @RequestBody Cliente body) {
         Cliente creado = service.guardar(body);
@@ -56,7 +56,7 @@ public class ClienteController {
         return ResponseEntity.created(location).body(creado);
     }
 
-    @Operation(summary = "Actualizar")
+    @Operation(summary = "Actualizar un cliente")
     @PutMapping("/{id}")
     public ResponseEntity<Cliente> actualizar(@PathVariable Long id, @Valid @RequestBody Cliente body) {
         return service.actualizar(id, body)
@@ -64,7 +64,7 @@ public class ClienteController {
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
-    @Operation(summary = "Eliminar")
+    @Operation(summary = "Eliminar un cliente")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         return service.eliminar(id)

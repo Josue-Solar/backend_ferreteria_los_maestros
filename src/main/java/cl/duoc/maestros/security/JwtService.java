@@ -31,7 +31,7 @@ public class JwtService {
         Date ahora = new Date();
         return Jwts.builder()
                 .subject(String.valueOf(usuario.getId()))
-                .claim("usuario", usuario.getNombreUsuario())
+                .claim("usuario", usuario.getNombreUsuario() != null ? usuario.getNombreUsuario() : usuario.getCorreo())
                 .claim("rol", rol)
                 .issuedAt(ahora)
                 .expiration(new Date(ahora.getTime() + expirationMs))

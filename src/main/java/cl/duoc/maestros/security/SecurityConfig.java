@@ -34,8 +34,12 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.GET, "/api/productos/**").permitAll()
                 // modo invitado: catalogo de solo lectura sin iniciar sesion
                 .requestMatchers(HttpMethod.GET, "/api/invitado/**").permitAll()
+                // categorias y tipos de cliente: lectura publica (los usa el catalogo y el registro)
+                .requestMatchers(HttpMethod.GET, "/api/categorias/**", "/api/tipos-cliente/**").permitAll()
                 // crear, editar y eliminar productos: solo ADMIN
                 .requestMatchers("/api/productos/**").hasRole("ADMIN")
+                // crear, editar y eliminar categorias: solo ADMIN
+                .requestMatchers("/api/categorias/**").hasRole("ADMIN")
                 // gestion de clientes: solo ADMIN
                 .requestMatchers("/api/clientes/**").hasRole("ADMIN")
                 // gestion de usuarios: solo ADMIN
