@@ -65,7 +65,7 @@ public class PerfilService {
             cargo = cargoRepository.findById(admin.get().getIdCargo()).map(c -> c.getNombre()).orElse(null);
             sucursal = sucursalRepository.findById(admin.get().getIdSucursal()).map(s -> s.getNombre()).orElse(null);
         } else if (cliente.isPresent()) {
-            rol = "CLIENTE";
+            rol = "USER";
             tipoCliente = tipoClienteRepository.findById(cliente.get().getIdTipoCliente())
                     .map(t -> t.getNombre()).orElse(null);
             region = cliente.get().getRegion();

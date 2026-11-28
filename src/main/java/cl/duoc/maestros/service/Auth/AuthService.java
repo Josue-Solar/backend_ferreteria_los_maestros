@@ -85,7 +85,7 @@ public class AuthService {
             return "ADMIN";
         }
         if (clienteRepository.existsById(idUsuario)) {
-            return "CLIENTE";
+            return "USER";
         }
         return "USUARIO";
     }

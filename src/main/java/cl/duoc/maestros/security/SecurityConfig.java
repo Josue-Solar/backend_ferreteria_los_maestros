@@ -45,7 +45,7 @@ public class SecurityConfig {
                 // gestion de usuarios: solo ADMIN
                 .requestMatchers("/api/usuarios/**").hasRole("ADMIN")
                 // los pedidos y productos comprados del propio cliente
-                .requestMatchers("/api/pedidos/mis-pedidos").hasRole("CLIENTE")
+                .requestMatchers("/api/pedidos/mis-pedidos").hasRole("USER")
                 // pedidos: cualquier usuario autenticado
                 .requestMatchers("/api/pedidos/**").authenticated()
                 .anyRequest().authenticated())
